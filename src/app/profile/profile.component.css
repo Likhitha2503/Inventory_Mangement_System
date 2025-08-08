@@ -1,0 +1,18 @@
+.profile-container {
+    max-width: 500px;
+    margin: 2rem auto;
+  }
+  mat-card {
+    padding: 1rem;
+  }
+
+h2{
+    padding: 20px;
+    color: blueviolet;
+    font-weight: 800;
+    font-size: xx-large;
+}
+
+button{
+    margin: 20px;
+}

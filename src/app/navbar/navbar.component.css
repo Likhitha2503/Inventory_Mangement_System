@@ -1,0 +1,18 @@
+/* navbar.component.css */
+.spacer {
+    flex: 1 1 auto;
+  }
+  
+nav{
+    padding: 0px;
+    margin-top: 0px;
+
+}
+
+
+:host {
+    display: flex;
+    margin: 0;
+    padding: 0;
+   
+}

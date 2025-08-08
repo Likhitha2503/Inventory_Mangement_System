@@ -1,0 +1,29 @@
+<div *ngIf="user">
+  <h2>Profile</h2>
+
+  <div *ngIf="editing">
+   
+    <app-registeration [user]="user" (updateCompleted)="onUpdateCompleted()"></app-registeration>
+    
+  </div>
+  <!-- Show user info when not in editing mode -->
+  <div *ngIf="!editing">
+    <mat-list>
+      <mat-list-item>
+        <strong>Username:</strong> {{ user.userName }}
+      </mat-list-item>
+      <mat-list-item>
+        <strong>Email:</strong> {{ user.email }}
+      </mat-list-item>
+      <mat-list-item>
+        <strong>Password:</strong> {{ user.password }}
+      </mat-list-item>
+    </mat-list>
+
+    <button mat-raised-button color="primary" (click)="enableEditing()">Edit</button>
+  </div>
+
+  <!-- Show registration form when in editing mode -->
+ 
+</div>
+

@@ -1,0 +1,16 @@
+.spacer {
+    flex: 1 1 auto;
+}
+
+body{
+    margin: 0;
+    padding: 0;
+}
+
+:host {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+   
+}

@@ -1,0 +1,17 @@
+.addProduct{
+    float: right;
+    margin-top: 20px;
+
+}
+
+h2{
+    color: darkblue;
+    font-weight: 800;
+    margin-top: 20px;
+    margin-left: 40%;
+}
+
+th{
+    font-weight: 600;
+    
+}

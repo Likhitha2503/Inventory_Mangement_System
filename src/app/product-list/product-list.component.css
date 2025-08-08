@@ -1,0 +1,146 @@
+.addProduct{
+  float: right;
+  margin-right: 40px;
+
+}
+.filtering{
+  display: flex;
+  justify-content: space-between;
+  gap: 16px; /* Space between each form field */
+  margin-bottom: 16px;
+  padding: 0 40px;
+}
+
+
+.sort, .search, .filterByCategory {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px; /* Space between rows */
+}
+
+.edit-button{
+  margin-top: 20px;
+  margin-left: 100px;
+  font-size: 20px;
+  color: blue;
+  background-color: #e3f2fd; /* Light blue background */
+  border-radius: 4px; /* Slightly rounded */
+  padding: 6px;
+  transition: 0.3s;
+  margin-bottom: 15px;
+  
+}
+.edit-button:hover {
+  color: white;
+  background-color: blue;
+}
+.delete-button
+{
+  margin-left: 100px;
+  font-size: 20px;
+  color: red;
+  background-color: #e3f2fd;
+  border-radius: 4px; /* Slightly rounded */
+  padding: 6px;
+  transition:  0.3s;
+  
+}
+
+.delete-button:hover{
+  color: white;
+  background-color: red;
+
+}
+
+.product-card {
+    max-width: 400px;
+    display: flex;
+    flex: 1 1 30%; /* Grow, shrink, basis */
+    max-width: 500px;
+    min-width: 300px;
+    margin: 20px;
+    border: 10px;
+    box-shadow: black; 
+}
+
+.description{
+  margin-top: 10px;
+}
+
+.price{
+  margin-left: 150px;
+  font-weight: 900;
+}
+
+.product-card-header{
+    background-color: rgb(220, 212, 203);
+    border: 10px;
+   
+  }
+
+
+.product-container{
+    display: flex;
+    gap: 5px;
+    padding: 5px;
+    justify-content: space-around; /* or space-between / space-around */
+    flex-wrap: wrap;
+    
+}
+  
+.image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 250px;
+    background-color: #f9f9f9;
+  }
+  
+  .product-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+ 
+  h3{
+    color: rgb(172, 14, 156);
+    font-weight: 800;
+    font-size: x-large;
+    padding: 30px;
+    
+
+  }
+ 
+  .summary-title{
+    color: blueviolet;
+    font-weight: 800;
+    font-size: x-large;
+    margin: 10px;
+  }
+
+  .summary-content{
+    margin: 10px;
+  }
+
+  .stock-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: blue;
+  }
+  
+  .stock-value {
+    min-width: 20px;
+    text-align: center;
+    font-weight: bold;
+   
+  }
+  
+  .stock-warning {
+    color: #d32f2f;
+    font-weight: 500;
+    margin-top: 4px;
+  }
+  

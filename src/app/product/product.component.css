@@ -1,0 +1,32 @@
+mat-card{
+    margin-left: 20%;
+    margin-top: 5%;
+    text-align: left;
+    height: 80%;
+    width: 60%;
+    background-color: rgb(201, 204, 197);
+    
+}
+
+
+.mat-mdc-form-field{
+    width: 94%;
+    margin-top: 1%;
+    margin-left: 3%;
+}
+
+mat-card-title{
+    color: blue;
+    margin-left: 380px
+}
+
+button{
+    margin-left: 30%;
+    height: 50px;
+    width: 30%;
+}
+
+  
+
+
+  

@@ -1,0 +1,31 @@
+<mat-toolbar>
+    <span>
+      <button mat-button [routerLink]="['/']" routerLinkActive="active-link">Inventory Management System</button>
+    </span>
+    <button mat-button [routerLink]="['/productList']" routerLinkActive="active-link">Dashboard</button>
+    <button mat-button [routerLink]="['/productTable']" routerLinkActive="active-link">ProductTable</button>
+  
+    <span class="spacer"></span>
+  
+    <ng-container *ngIf="currentUser; else loggedOut">
+      <button mat-button [matMenuTriggerFor]="userMenu">
+        Hello, {{ currentUser.userName }} <mat-icon>arrow_drop_down</mat-icon>
+      </button>
+  
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item (click)="goToProfile()">
+          <mat-icon>account_circle</mat-icon>
+          <span>Profile</span>
+        </button>
+        <button mat-menu-item (click)="onLogout()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </button>
+      </mat-menu>
+    </ng-container>
+  
+    <ng-template #loggedOut>
+      <button mat-button [routerLink]="['/login']" routerLinkActive="active-link">Login</button>
+    </ng-template>
+  </mat-toolbar>
+  

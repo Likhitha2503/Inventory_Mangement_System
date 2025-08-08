@@ -1,0 +1,125 @@
+<mat-card class="summary">
+  <mat-card-header class="summary-title">Summary:</mat-card-header>
+  <mat-card-content class="summary-content"
+    >There are total {{ products.length }} products in
+    inventory</mat-card-content
+  >
+  <mat-card-content class="summary-content"
+    >Total stocks of products are {{ totalStocks }}</mat-card-content
+  >
+
+  <h3>Products:</h3>
+
+  <div class="filtering">
+    <div class="sort">
+      <mat-form-field appearance="outline">
+        <mat-label>Sort Product</mat-label>
+        <mat-select [(ngModel)]="sortOption" (selectionChange)="sortProducts()">
+          <mat-option value="NameAsc">NameAsc</mat-option>
+          <mat-option value="NameDesc">NameDesc</mat-option>
+          <mat-option value="StockAsc">StockAsc</mat-option>
+          <mat-option value="StockDesc">StockDesc</mat-option>
+          <mat-option value="PriceAsc">PriceAsc</mat-option>
+          <mat-option value="PriceDesc">PriceDesc</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="search">
+      <mat-form-field appearance="outline">
+        <mat-label>Search Product</mat-label>
+        <input
+          matInput
+          [(ngModel)]="searchTerm"
+          (ngModelChange)="filterProducts()"
+        />
+      </mat-form-field>
+    </div>
+
+    <div class="filterByCategory">
+      <mat-form-field appearance="fill">
+        <mat-label>Filter by Category</mat-label>
+        <mat-select [(ngModel)]="selectedCategory" (selectionChange)="filterByCategory()">
+          <mat-option value="">All Categories</mat-option>
+          <mat-option value="Electronics">Electronics</mat-option>
+          <mat-option value="Furniture">Furniture</mat-option>
+          <mat-option value="Clothing">Clothing</mat-option>
+          <mat-option value="Books">Books</mat-option>
+          <mat-option value="Toys">Toys</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+    </div>
+    
+  </div>
+
+  <div>
+    <button class="addProduct" mat-raised-button [routerLink]="['/product']">
+      Add Product
+    </button>
+  </div>
+
+  <div class="product-container">
+    @for(product of filteredProducts; track product.productName) {
+    <mat-card class="product-card">
+      <mat-card-header class="product-card-header">
+        <mat-card-title>{{ product.productName }}</mat-card-title>
+        <mat-card-subtitle>{{ product.productCategory }}</mat-card-subtitle>
+      </mat-card-header>
+      <div class="image-container">
+        <img
+          [src]="product.productImage"
+          alt="Product Image"
+          class="product-image"
+        />
+      </div>
+      <mat-card-content class="stock-row">
+        <label>Stock:</label>
+        <button
+          mat-mini-button
+          color="warn"
+          [disabled]="product.productStock <= 0"
+          (click)="changeStock(product, -1)"
+        >
+          -
+        </button>
+        <span class="stock-value">{{ product.productStock }}</span>
+        <button
+          mat-mini-button
+          color="primary"
+          (click)="changeStock(product, 1)"
+        >
+          +
+        </button>
+
+        <p class="price"> Price: {{product.productPrice}}</p>
+      </mat-card-content>
+      <mat-card-content *ngIf="product.productStock < 5" class="stock-warning">
+        ⚠️ Warning: Low stock!
+      </mat-card-content>
+      <mat-card-content>
+        <p class="description">
+          {{ product.productDescription }}
+        </p>
+      </mat-card-content>
+      <div class="buttons">
+        <button
+          color="primary"
+          class="edit-button"
+          (click)="confirmEdit(product)"
+        >
+          Edit
+        </button>
+        <button
+          color="warn"
+          class="delete-button"
+          (click)="confirmDelete(product)"
+        >
+          Delete
+        </button>
+      </div>
+    </mat-card>
+
+    }
+  </div>
+</mat-card>
